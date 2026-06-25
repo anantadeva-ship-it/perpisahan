@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UM BBM 2026 - Desa Kedungbanteng</title>
+    <style>
+        /* --- BRANDING WARNA & TYPOGRAPHY --- */
+        :root {
+            --bg-main: #0B192C;        
+            --card-bg: #1E3E62;        
+            --text-light: #FFFFFF;     
+            --text-muted: #B3C8CF;     
+            --accent-blue: #008DDA;    
+            --accent-hover: #41C9E2;   
+            --ease-apple-premium: cubic-bezier(0.2, 0.8, 0.2, 1); 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* --- MOTIF CANVAS (Opasitas 10%) --- */
+        .motif-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.1; 
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* --- SKELETON HALAMAN --- */
+        .page-section {
+            min-height: 100vh;
+            display: none;
+            opacity: 0;
+            transform: scale(1.05) translateY(30px);
+            transition: opacity 1s var(--ease-apple-premium), transform 1.2s var(--ease-apple-premium);
+        }
+
+        .page-section.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .page-section.animate-in {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* --- HALAMAN 1: LANDING PAGE --- */
+        .landing-page {
+            text-align: center;
+            padding: 20px;
+            background: radial-gradient(circle at 50% 50%, rgba(30, 62, 98, 0.4) 0%, transparent 100%), var(--bg-main);
+        }
+
+        .title-main {
+            font-size: clamp(3rem, 10vw, 5.5rem);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .subtitle-main {
+            font-size: clamp(1.2rem, 4vw, 2.2rem);
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .btn-apple {
+            padding: 20px 60px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            font-family: Georgia, serif;
+            color: #ffffff;
+            background-color: var(--accent-blue);
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 141, 218, 0.3);
+            transition: all 0.6s var(--ease-apple-premium);
+        }
+
+        .btn-apple:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(65, 201, 226, 0.4);
+            background-color: var(--accent-hover);
+            color: var(--bg-main);
+        }
+
+        /* --- HALAMAN 2: ANGGOTA KELOMPOK --- */
+        .group-page { padding: 40px 20px; }
+
+        .group-container {
+            background-color: var(--card-bg);
+            border-radius: 35px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 650px;
+            position: relative;
+            overflow: hidden; 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 40px;
+        }
+
+        .member-grid {
+            position: relative;
+            z-index: 1; 
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            list-style: none;
+            text-align: left;
+        }
+
+        .member-grid li {
+            font-size: 1.1rem;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 15px;
+            border-left: 3px solid var(--accent-blue);
+            display: flex;
+            align-items: center;
+        }
+
+        /* --- HALAMAN 3: KEGIATAN --- */
+        .content-page { max-width: 800px; margin: 0 auto; padding: 80px 20px; }
+
+        .timeline { display: flex; flex-direction: column; gap: 25px; width: 100%; }
+
+        .card-kegiatan {
+            background-color: var(--card-bg);
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.6s var(--ease-apple-premium);
+        }
+
+        .accordion-header {
+            padding: 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+
+        .arrow-icon {
+            width: 45px; height: 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            transition: all 0.5s var(--ease-apple-premium);
+        }
+
+        .card-kegiatan.open .arrow-icon { transform: rotate(180deg); background: var(--accent-blue); }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 1s var(--ease-apple-premium);
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-inner { padding: 0 35px 35px 35px; display: flex; flex-direction: column; gap: 30px; }
+
+        /* MULTIMEDIA RESPONSIVE WRAPPER */
+        .photo-wrapper, .video-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            background: #000;
+        }
+
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        .photo-wrapper img { width: 100%; height: auto; display: block; }
+
+        .media-title {
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        /* RESPONSIVE LAYAR HP */
+        @media (max-width: 600px) {
+            .member-grid { grid-template-columns: 1fr; }
+            .accordion-header { padding: 25px; }
+            .content-inner { padding: 0 25px 25px 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="page-section landing-page active animate-in" id="page1">
+        <h1 class="title-main">UM BBM 2026</h1>
+        <p class="subtitle-main">Desa Kedungbanteng</p>
+        <button class="btn-apple" onclick="navigateTo('page1', 'page2')">Start</button>
+    </section>
+
+    <section class="page-section group-page" id="page2">
+        <h2 style="font-size: 2.8rem; margin-bottom: 5px;">Anggota Kelompok</h2>
+        <p style="color: var(--text-muted); font-style: italic; margin-bottom: 35px;">Mahasiswa UM BBM 2026</p>
+        
+        <div class="group-container">
+            <div class="motif-overlay"></div>
+            <ul class="member-grid">
+                <li>Abdullah Gibran Ali</li>
+                <li>Afrian Dwi Wahyudi</li>
+                <li>Aldi Dwi Saputra</li>
+                <li>Amrul Bagas Ardiansyah</li>
+                <li>Ananta Deva Pratama G.P</li>
+                <li>Arfin Maulana</li>
+                <li>Emillia Sartika Devi</li>
+                <li>Erico Septianto</li>
+                <li>Moch. Dandhi Dwiasmy P.</li>
+                <li>M. Naufal Hilmi Alwa</li>
+            </ul>
+        </div>
+
+        <button class="btn-apple" onclick="navigateTo('page2', 'page3')">Masuk ke Kegiatan</button>
+    </section>
+
+    <section class="page-section content-page" id="page3">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h2 style="font-size: 3rem;">Daftar Kegiatan</h2>
+            <p style="color: var(--text-muted); font-style: italic;">Dokumentasi Lengkap Desa Kedungbanteng</p>
+        </div>
+
+        <div class="timeline">
+            
+            <div class="card-kegiatan">
+                <div class="motif-overlay"></div>
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div>
+                        <span style="font-size: 0.8rem; opacity: 0.7; letter-spacing: 1px;">01. AKTIVITAS</span>
+                        <h3 style="font-size: 1.8rem;">Pembekalan UM BBM</h3>
+                    </div>
+                    <div class="arrow-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                </div>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <div>
+                            <div class="media-title">📸 Dokumentasi Foto</div>
+                            <div class="photo-wrapper">
+                                <img src="https://i.ibb.co/twhgv797/images.webp" alt="Pembekalan">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="media-title">🎥 Dokumentasi Video</div>
+                            <div class="video-wrapper">
+                                <iframe src="https://www.youtube.com/embed/AqRoTaTIsZQ?si=f9aAfLnyWstFAoia" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-kegiatan">
+                <div class="motif-overlay"></div>
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div>
+                        <span style="font-size: 0.8rem; opacity: 0.7; letter-spacing: 1px;">02. AKTIVITAS</span>
+                        <h3 style="font-size: 1.8rem;">Survey Lokasi UM BBM</h3>
+                    </div>
+                    <div class="arrow-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                </div>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <div>
+                            <div class="media-title">📸 Dokumentasi Foto</div>
+                            <div class="photo-wrapper">
+                                <img src="https://i.ibb.co/7NRgPCBq/licensed-image.webp" alt="Survey Lokasi">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="media-title">🎥 Dokumentasi Video</div>
+                            <div class="video-wrapper">
+                                <iframe src="https://www.youtube.com/embed/4gaU1oAGViw?si=E037NERUlEu4_0s0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-kegiatan">
+                <div class="motif-overlay"></div>
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div>
+                        <span style="font-size: 0.8rem; opacity: 0.7; letter-spacing: 1px;">03. AKTIVITAS</span>
+                        <h3 style="font-size: 1.8rem;">Pemberangkatan Peserta UM BBM</h3>
+                    </div>
+                    <div class="arrow-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                </div>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <div>
+                            <div class="media-title">📸 Dokumentasi Foto</div>
+                            <div class="photo-wrapper">
+                                <img src="https://i.ibb.co/p6y5GM52/licensed-image.webp" alt="Pemberangkatan Peserta">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="media-title">🎥 Dokumentasi Video</div>
+                            <div class="video-wrapper">
+                                <iframe src="https://www.youtube.com/embed/yiF1u4JlE5s?si=lkfvf2_TrFMj5E_a" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        function navigateTo(currentId, nextId) {
+            const current = document.getElementById(currentId);
+            const next = document.getElementById(nextId);
+
+            current.classList.remove('animate-in');
+            setTimeout(() => {
+                current.classList.remove('active');
+                current.style.display = 'none';
+
+                next.style.display = 'flex';
+                next.classList.add('active');
+                
+                setTimeout(() => {
+                    next.classList.add('animate-in');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 50);
+            }, 600); 
+        }
+
+        function toggleAccordion(header) {
+            const card = header.parentElement;
+            const content = card.querySelector('.accordion-content');
+            const isOpen = card.classList.contains('open');
+
+            if (isOpen) {
+                card.classList.remove('open');
+                content.style.maxHeight = '0px';
+            } else {
+                card.classList.add('open');
+                content.style.maxHeight = content.scrollHeight + 'px';
+            }
+        }
+    </script>
+</body>
+</html>
